@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2ecdd">
+  <meta name="description" content="走入潑墨山水長卷，在紙色留白、墨色暈染與青綠潑彩之間，探索荷塘、石橋、竹徑及畫室。">
+  <meta name="author" content="VividHsu · PM">
+  <title>潑彩山居 — 走進張大千的世界</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121f36'/%3E%3Cpath d='M32 8L37 26L56 32L37 38L32 56L26 38L8 32L26 26Z' fill='%23e7c76e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="app.bundle.js"></script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="paper" aria-hidden="true"></div>
+  <header class="header chrome">
+    <a href="#" id="home" class="brand" aria-label="潑彩山居，回到小鎮全景"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 32 16 10l7 13 5-8 7 17ZM11 25l5-4 5 4M5 36h30M31 7h4v4h-4Z"/></svg><span>潑彩山居<small>A JOURNEY THROUGH INK & COLOUR</small></span></a>
+    <div class="header-right"><a class="catalog-link" href="../index.html">← 返回目錄</a><span class="edition">ZHANG DAQIAN · MOUNTAINS IN COLOUR</span><button id="about-open" class="text-button">關於這個世界 <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <main>
+    <section class="intro chrome" id="intro" aria-labelledby="intro-title">
+      <p class="eyebrow"><span></span> 在水墨留白處，遇見一座山</p>
+      <h1 id="intro-title">一抹青綠，<br>便是千山。</h1>
+      <p class="intro-description">走入一幅潑墨山水，讓留白與山嵐帶路。<br>在青綠與墨色之間，尋一處心上的山居。</p>
+      <button id="explore" class="explore-button" disabled>正在展開山水… <span aria-hidden="true">↗</span></button>
+      <div class="intro-foot">六個視角 <i></i> 一座由潑彩與留白構成的世界</div>
+    </section>
+    <aside class="location chrome" id="location" aria-live="polite"><p class="eyebrow" id="place-meta">01 / 06 · 青綠之間，自有天地</p><h2 id="place-name">千山入夢</h2><p id="place-description">沿著一縷山嵐，走進張大千的色彩。</p></aside>
+    <div class="status chrome"><span class="status-dot"></span><span id="status-text">正在喚醒小鎮</span></div>
+    <div id="loading" role="status"><span class="loading-mark">✦</span><p>山水長卷正在展開</p><small>正在染上青綠與墨色</small></div>
+    <div id="error" role="alert" hidden><h2>這個世界暫時無法開啟</h2><p id="error-message">請使用支援 WebGL 2 的瀏覽器，並開啟硬體加速。</p><button onclick="location.reload()">重新開啟</button></div>
+  </main>
+  <aside class="tools chrome" aria-label="探索工具">
+    <button id="walk" aria-label="切換步行模式" aria-pressed="false" data-tip="步行 / 飛行 · F"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m7 12 3-4 4 1 3 4 3 1M11 9l-1 6-4 6m5-6 4 2 1 4"/></svg></button>
+    <button id="light-open" aria-label="調整光線" aria-expanded="false" aria-controls="light-panel" data-tip="光線與筆觸"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+    <button id="photo" aria-label="進入拍照模式" data-tip="留下這一刻 · P"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button id="fullscreen" aria-label="全螢幕" aria-pressed="false" data-tip="全螢幕"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+    <span class="tool-divider"></span>
+    <button id="help-open" aria-label="操作說明" data-tip="操作說明 · ?"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5a2.6 2.6 0 0 1 5 1c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+  </aside>
+  <section id="light-panel" class="popover chrome" aria-label="光線與筆觸" hidden><div class="panel-heading"><h2>讓山色，換一種光。</h2><button id="light-close" aria-label="關閉光線設定">×</button></div><label for="light">山水光線 <output id="light-value">清光</output></label><input type="range" min="0" max="100" value="55" id="light"><div class="range-captions"><span>煙嵐</span><span>晴日</span></div><p class="setting-label">畫面細緻度</p><div class="quality-options" role="group" aria-label="畫面細緻度"><button data-quality="1" aria-pressed="false">輕盈</button><button data-quality="1.5" aria-pressed="true">均衡</button><button data-quality="2" aria-pressed="false">細緻</button></div></section>
+  <footer class="footer chrome">
+    <div class="navigation-caption"><span>CHOOSE YOUR MOMENT</span><span class="desktop-hint">拖曳環顧 · 滾輪拉近 · 1—6 切換視角</span><span class="mobile-hint">單指環顧 · 雙指縮放</span></div>
+    <nav class="views" aria-label="畫作視角">
+      <button data-view="0" aria-current="true"><span class="view-number">01</span><span>千山入夢</span><i style="--pigment:#7fa79b"></i></button>
+      <button data-view="1" aria-current="false"><span class="view-number">02</span><span>碧荷聽雨</span><i style="--pigment:#c995a0"></i></button>
+      <button data-view="2" aria-current="false"><span class="view-number">03</span><span>青綠疊嶂</span><i style="--pigment:#5b8d9f"></i></button>
+      <button data-view="3" aria-current="false"><span class="view-number">04</span><span>竹徑尋幽</span><i style="--pigment:#93ad84"></i></button>
+      <button data-view="4" aria-current="false"><span class="view-number">05</span><span>松亭觀瀑</span><i style="--pigment:#b9cab5"></i></button>
+      <button data-view="5" aria-current="false"><span class="view-number">06</span><span>墨香畫室</span><i style="--pigment:#d8d1b4"></i></button>
+    </nav>
+    <div class="footer-bottom"><span class="journey-note">一山一水，皆可安放心事。</span><button id="tour" class="tour-button" aria-pressed="false"><span id="tour-icon">▷</span><span id="tour-label">自動漫遊</span></button><span class="signature">Inspired by Zhang Daqian</span></div>
+  </footer>
+  <div id="photo-controls" hidden><button id="save-photo">↓ 儲存照片</button><button id="photo-close">返回探索 <kbd>P</kbd></button></div>
+  <div class="mobile-move chrome" id="mobile-move" aria-label="步行方向" hidden><button data-move="forward" aria-label="向前走">↑</button><button data-move="left" aria-label="向左走">←</button><button data-move="back" aria-label="向後走">↓</button><button data-move="right" aria-label="向右走">→</button></div>
+  <div id="toast" role="status"></div>
+  <dialog id="about-dialog"><button class="dialog-close" aria-label="關閉關於這個世界">×</button><p class="eyebrow">MOUNTAINS BEYOND THE INK</p><h2>山水有形，<br>想像無邊。</h2><p>這是一座以張大千的潑墨、潑彩與園林意象為靈感的小鎮。青綠山巒圍繞白牆黛瓦，荷塘石橋連起竹徑、松亭與畫室，讓你循著水與墨的色彩自由漫遊。</p><p>山水、建築與材質為原創組合；畫室山水及墨荷以 AI 製作新構圖，呈現潑彩與水墨意象，不複製張大千特定原作、題款或印章。</p><div class="about-credit">企劃 · VividHsu / PM<br>藝術參考 · <a href="https://digitalarchive.npm.gov.tw/Collection/Detail/19297?dep=P" target="_blank" rel="noopener noreferrer">國立故宮博物院 · 蘇花攬勝 ↗</a><br><a href="../index.html">← 回到畫境目錄</a></div></dialog>
+  <dialog id="help-dialog"><button class="dialog-close" aria-label="關閉操作說明">×</button><p class="eyebrow">A LITTLE GUIDE</p><h2>跟著自己的步調。</h2><dl><div><dt>滑鼠拖曳 / 手指滑動</dt><dd>環顧四周</dd></div><div><dt>手機雙指</dt><dd>張開放大、捏合縮小</dd></div><div><dt>滑鼠滾輪</dt><dd>拉近或拉遠視野</dd></div><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向鍵</dt><dd>移動；← → 轉向</dd></div><div><dt><kbd>F</kbd></dt><dd>步行 / 飛行切換</dd></div><div><dt><kbd>E</kbd> / <kbd>Q</kbd></dt><dd>飛行時上升 / 下降</dd></div><div><dt><kbd>1</kbd> — <kbd>6</kbd></dt><dd>前往六個畫作視角</dd></div><div><dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>拍照 / 關閉面板</dd></div></dl><p>單指環顧，雙指張開放大、捏合縮小。飛行、步行與拍照皆可縮放；手機切換步行模式後，可使用左下方方向按鈕移動。點選下方畫作名稱，也能直接前往。</p></dialog>
+  <noscript><div class="noscript">請啟用 JavaScript，才能探索這座 3D 小鎮。</div></noscript>
+</body>
+</html>

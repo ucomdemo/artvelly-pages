@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263c31">
+  <meta name="description" content="走進克林姆色彩中的小鎮，在金箔圓頂、生命之樹、繁花與湖光之間，自由漫遊。">
+  <meta name="author" content="VividHsu · PM">
+  <title>鎏金之夢 — 走進克林姆的世界</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121f36'/%3E%3Cpath d='M32 8L37 26L56 32L37 38L32 56L26 38L8 32L26 26Z' fill='%23e7c76e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="app.bundle.js"></script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="paper" aria-hidden="true"></div>
+  <header class="header chrome">
+    <a href="#" id="home" class="brand" aria-label="鎏金之夢，回到小鎮全景"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c1 12 5 16 18 18-13 1-17 5-18 18C18 25 14 21 2 20 15 18 18 14 20 2Z"/><circle cx="20" cy="20" r="6"/></svg><span>鎏金之夢<small>A DREAM IN KLIMT’S GOLD</small></span></a>
+    <div class="header-right"><a class="catalog-link" href="../index.html">← 返回目錄</a><span class="edition">GOLDEN GARDENS · TIMELESS</span><button id="about-open" class="text-button">關於這個世界 <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <main>
+    <section class="intro chrome" id="intro" aria-labelledby="intro-title">
+      <p class="eyebrow"><span></span> 一座不會褪色的夢</p>
+      <h1 id="intro-title">讓時間，<br>停在金色裡。</h1>
+      <p class="intro-description">走進金箔與花園交織的小鎮。<br>在每一道紋樣裡，收藏一點永恆。</p>
+      <button id="explore" class="explore-button" disabled>正在鋪展金箔… <span aria-hidden="true">↗</span></button>
+      <div class="intro-foot">六個視角 <i></i> 深藍夜色，與一座流金花園</div>
+    </section>
+    <aside class="location chrome" id="location" aria-live="polite"><p class="eyebrow" id="place-meta">01 / 06 · 想像中的金色維也納</p><h2 id="place-name">金色小鎮</h2><p id="place-description">穿過金色的門，讓時間變得柔軟。</p></aside>
+    <div class="status chrome"><span class="status-dot"></span><span id="status-text">正在喚醒小鎮</span></div>
+    <div id="loading" role="status"><span class="loading-mark">✦</span><p>金色正在甦醒</p><small>正在鋪展你的夢境</small></div>
+    <div id="error" role="alert" hidden><h2>這個世界暫時無法開啟</h2><p id="error-message">請使用支援 WebGL 2 的瀏覽器，並開啟硬體加速。</p><button onclick="location.reload()">重新開啟</button></div>
+  </main>
+  <aside class="tools chrome" aria-label="探索工具">
+    <button id="walk" aria-label="切換步行模式" aria-pressed="false" data-tip="步行 / 飛行 · F"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m7 12 3-4 4 1 3 4 3 1M11 9l-1 6-4 6m5-6 4 2 1 4"/></svg></button>
+    <button id="light-open" aria-label="調整光線" aria-expanded="false" aria-controls="light-panel" data-tip="光線與筆觸"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+    <button id="photo" aria-label="進入拍照模式" data-tip="留下這一刻 · P"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button id="fullscreen" aria-label="全螢幕" aria-pressed="false" data-tip="全螢幕"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+    <span class="tool-divider"></span>
+    <button id="help-open" aria-label="操作說明" data-tip="操作說明 · ?"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5a2.6 2.6 0 0 1 5 1c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+  </aside>
+  <section id="light-panel" class="popover chrome" aria-label="光線與筆觸" hidden><div class="panel-heading"><h2>讓金光，換一種溫度。</h2><button id="light-close" aria-label="關閉光線設定">×</button></div><label for="light">金光濃淡 <output id="light-value">暮金</output></label><input type="range" min="0" max="100" value="35" id="light"><div class="range-captions"><span>月金</span><span>晨光</span></div><p class="setting-label">畫面細緻度</p><div class="quality-options" role="group" aria-label="畫面細緻度"><button data-quality="1" aria-pressed="false">輕盈</button><button data-quality="1.5" aria-pressed="true">均衡</button><button data-quality="2" aria-pressed="false">細緻</button></div></section>
+  <footer class="footer chrome">
+    <div class="navigation-caption"><span>CHOOSE YOUR MOMENT</span><span class="desktop-hint">拖曳環顧 · 滾輪拉近 · 1—6 切換視角</span></div>
+    <nav class="views" aria-label="畫作視角">
+      <button data-view="0" aria-current="true"><span class="view-number">01</span><span>金色小鎮</span><i style="--pigment:#c8ac58"></i></button>
+      <button data-view="1" aria-current="false"><span class="view-number">02</span><span>生命之樹</span><i style="--pigment:#b89845"></i></button>
+      <button data-view="2" aria-current="false"><span class="view-number">03</span><span>花之庭</span><i style="--pigment:#ab6282"></i></button>
+      <button data-view="3" aria-current="false"><span class="view-number">04</span><span>湖畔暮金</span><i style="--pigment:#579c96"></i></button>
+      <button data-view="4" aria-current="false"><span class="view-number">05</span><span>白樺之徑</span><i style="--pigment:#d7cfa5"></i></button>
+      <button data-view="5" aria-current="false"><span class="view-number">06</span><span>金箔畫廊</span><i style="--pigment:#d6b054"></i></button>
+    </nav>
+    <div class="footer-bottom"><span class="journey-note">每一道金光，都是停留的理由。</span><button id="tour" class="tour-button" aria-pressed="false"><span id="tour-icon">▷</span><span id="tour-label">自動漫遊</span></button><span class="signature">Inspired by Gustav Klimt</span></div>
+  </footer>
+  <div id="photo-controls" hidden><button id="save-photo">↓ 儲存照片</button><button id="photo-close">返回探索 <kbd>P</kbd></button></div>
+  <div class="mobile-move chrome" id="mobile-move" aria-label="步行方向" hidden><button data-move="forward" aria-label="向前走">↑</button><button data-move="left" aria-label="向左走">←</button><button data-move="back" aria-label="向後走">↓</button><button data-move="right" aria-label="向右走">→</button></div>
+  <div id="toast" role="status"></div>
+  <dialog id="about-dialog"><button class="dialog-close" aria-label="關閉關於這個世界">×</button><p class="eyebrow">THE GOLDEN IMAGINATION</p><h2>把短暫的光，<br>織成永恆。</h2><p>這是一座以古斯塔夫・克林姆的金色裝飾與風景意象為靈感的小鎮。金箔般的建築、蜿蜒的生命之樹、花園、湖泊與白樺林，連成一個可以自由漫遊的世界。</p><p>場景與圖樣為藝術想像，並非維也納或阿特湖的精確重建。畫廊《吻》《生命之樹》與《花園》依克林姆公版作品的構圖和意象，以 AI 重新詮釋。</p><div class="about-credit">企劃 · VividHsu / PM<br>藝術參考 · <a href="https://www.belvedere.at/en/stories/why-did-gustav-klimt-use-gold" target="_blank" rel="noopener noreferrer">Belvedere Museum ↗</a><br>《吻》原作 · <a href="https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg" target="_blank" rel="noopener noreferrer">公版說明 ↗</a> · 本站畫作為 AI 詮釋<br><a href="../index.html">← 回到畫境目錄</a></div></dialog>
+  <dialog id="help-dialog"><button class="dialog-close" aria-label="關閉操作說明">×</button><p class="eyebrow">A LITTLE GUIDE</p><h2>跟著自己的步調。</h2><dl><div><dt>滑鼠拖曳 / 手指滑動</dt><dd>環顧四周</dd></div><div><dt>手機雙指張開 / 捏合</dt><dd>放大 / 縮小小鎮</dd></div><div><dt>滑鼠滾輪</dt><dd>拉近或拉遠視野</dd></div><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向鍵</dt><dd>移動；← → 轉向</dd></div><div><dt><kbd>F</kbd></dt><dd>步行 / 飛行切換</dd></div><div><dt><kbd>E</kbd> / <kbd>Q</kbd></dt><dd>飛行時上升 / 下降</dd></div><div><dt><kbd>1</kbd> — <kbd>6</kbd></dt><dd>前往六個畫作視角</dd></div><div><dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>拍照 / 關閉面板</dd></div></dl><p>手機可用單指環顧，雙指張開放大、捏合縮小。切換步行模式後，可使用左下方方向按鈕移動。點選下方畫作名稱，也能直接前往。</p></dialog>
+  <noscript><div class="noscript">請啟用 JavaScript，才能探索這座 3D 小鎮。</div></noscript>
+</body>
+</html>

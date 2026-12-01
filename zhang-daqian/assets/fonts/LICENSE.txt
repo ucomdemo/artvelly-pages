@@ -1,0 +1,18 @@
+草書 / CaoShu
+Original author: mikhailcai. Simplified-input mapping: LXGW (2021).
+
+The original author publicly stated on 2020-06-02:
+「嘗試用baidu網盤分享我做草書字體，免費的，可以隨意使用，我放棄版權」
+
+Original publication: https://tieba.baidu.com/p/6720428489
+Author statement reproduction:
+https://www.maoken.com/wp-content/uploads/2021/04/License01-6.jpg
+Distribution and modification information (including LXGW's own comments):
+https://www.maoken.com/freefonts/10811.html
+Webfont distribution: https://fonts.zeoseven.com/items/107/
+
+Artvelly supplies a 137-character WOFF2 subset for its Traditional Chinese
+location captions. The original glyph outlines are unchanged. No conversion
+of the site's Traditional Chinese text to Simplified Chinese is performed.
+The subset's web family name is Artvelly Caoshu; it is not an original font
+design by Artvelly. This notice accompanies the redistributed subset.

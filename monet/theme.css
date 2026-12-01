@@ -1,0 +1,51 @@
+:root{--ink:#f3f0df;--muted:#c9d5c6;--gold:#ead5db;--line:#e2dfe23b;--glass:#263f3ef0;background:#3d5750}
+.vignette{background:linear-gradient(90deg,#161a2688,transparent 62%),linear-gradient(0deg,#161a26c9,transparent 38%,transparent 83%,#161a2655)}
+.intro h1{color:#f9e9d5;text-shadow:0 3px 28px #1b393a88}.intro-description{color:#e9eee0}.intro-foot{color:#d4dfd0}
+.explore-button{background:linear-gradient(110deg,#e8d3db,#c5bed5);color:#324b46}.explore-button:hover{background:#f1e0e6}
+.brand>svg{stroke:#e9d9dc;stroke-width:1}.brand small,.header .edition{color:#dbe3d4}.header-right{background:#24433db8;padding:5px 14px;border:1px solid #dde5d325;border-radius:4px;backdrop-filter:blur(12px)}.header .catalog-link{color:#efe4d7}
+.status{color:#e7eddd;background:#29483fbb;padding:7px 10px;border-radius:3px}.status-dot{background:#d5bfd7}
+.tools{background:#294840b5;border-radius:24px;border-color:#d4dfcd66}.tools svg{stroke:#e7dfd8}.paper{opacity:.02}
+.views>button[aria-current=true]{background:linear-gradient(#c6add22a,transparent)}.views i{border-radius:70% 20%;width:7px;height:13px;transform:rotate(30deg)}
+.location>p:last-child{color:#e4ead9}.location h2{text-shadow:0 2px 15px #223d36}.footer-bottom,.navigation-caption{color:#d1dbcf}.popover,dialog{background:#29423ff5}.quality-options button[aria-pressed=true]{background:#c8b3ce25}
+#loading{background:#39554c}#loading small{color:#c5d4c8}.loading-mark{color:#e4cddd}#photo-controls button{background:#26483de8}.signature{color:#d3dfd2}
+body.exploring .vignette{background:linear-gradient(0deg,#141a25ad,transparent 28%,transparent 86%,#141a2555)}
+@media(max-width:650px){.header-right{padding:3px 9px}.intro h1{font-size:37px}.intro-description{font-size:10px;letter-spacing:.04em}.intro-foot{font-size:7px}.vignette{background:linear-gradient(90deg,#161a2688,transparent 62%),linear-gradient(0deg,#161a26c9,transparent 38%,transparent 83%,#161a2655)}.views>button{font-size:10px;gap:6px}.views i{display:none}}
+
+/* Canvas alone owns scene pinch; page text and controls retain browser gestures. */
+#world{touch-action:none}
+.tools{background:var(--glass)}.tools button:focus-visible,.views>button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.popover label,.setting-label,dialog dt{color:var(--ink)}dialog dd,.range-captions{color:var(--muted)}
+@media(pointer:coarse){
+  .tools button{width:40px;height:40px}.quality-options button{min-height:42px}.views>button{min-height:44px}
+  .mobile-move{grid-template-columns:repeat(3,40px)}.mobile-move button{width:40px;height:40px}
+  body.photo #mobile-move{opacity:1;visibility:visible;pointer-events:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:650px){
+  .location{max-width:calc(100% - 90px)}.popover{width:min(270px,calc(100vw - 82px));padding:18px}
+  .header-right{gap:10px}.brand small{letter-spacing:.12em}
+  #photo-controls{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){
+  .header{left:16px;right:16px}.brand>span{font-size:18px}.brand>svg{width:24px}.brand small{font-size:5px;letter-spacing:.08em}
+  .header-right{padding:3px 7px;gap:8px}.catalog-link{font-size:9px}.views>button{font-size:9px;padding:12px 6px}
+}
+@media(max-width:650px) and (max-height:700px){
+  body:not(.exploring) .footer,body:not(.exploring) .tools{visibility:hidden;pointer-events:none}
+  .intro{top:120px;right:40px;bottom:80px;overflow-y:auto}.intro .eyebrow{margin-top:0;font-size:8px}
+  .intro h1{font-size:31px;line-height:1.4;margin:18px 0 12px}.intro-description{line-height:1.8}
+  .intro-foot{display:none}.explore-button{margin-top:16px;gap:30px}
+  .mobile-move{bottom:170px}.location{bottom:170px}body.walking .location{bottom:270px}
+}
+@media(min-width:651px) and (max-height:450px){
+  body:not(.exploring) .footer,body:not(.exploring) .tools{visibility:hidden;pointer-events:none}
+  .header{top:16px}.status{top:78px}.intro{top:96px;right:40px;bottom:35px;overflow-y:auto}
+  .intro .eyebrow{margin:0}.intro h1{font-size:30px;line-height:1.25;margin:12px 0}.intro h1 br,.intro-description br{display:none}
+  .intro-description{margin:10px 0}.intro-foot{display:none}.explore-button{margin-top:12px}
+  .tools{top:auto;bottom:112px;right:20px;transform:none;flex-direction:row;gap:4px;padding:5px}
+  .tools .tool-divider{width:1px;height:24px;margin:8px 2px}.tools button::before{display:none}
+  .footer{bottom:12px;left:20px;right:20px}.views>button{padding:12px 8px}
+  .location{bottom:147px;max-width:calc(100% - 100px)}.location h2{font-size:24px;margin:6px 0}
+  .location>p:last-child{font-size:10px}.mobile-move{bottom:112px}body.walking .location{bottom:207px}
+  body.walking .location>p:last-child{display:none}
+  .popover{top:65px;bottom:110px;right:20px;transform:none;overflow-y:auto}
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c4353">
+  <meta name="description" content="走進揚・維梅爾的光影小鎮，在台夫特運河、紅磚小街與窗邊日常之間，自由漫遊。">
+  <meta name="author" content="VividHsu · PM">
+  <title>靜光之城 — 走進維梅爾的世界</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121f36'/%3E%3Cpath d='M32 8L37 26L56 32L37 38L32 56L26 38L8 32L26 26Z' fill='%23e7c76e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="app.bundle.js"></script>
+</head>
+<body class="vermeer">
+  <div id="stage"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="paper" aria-hidden="true"></div>
+  <header class="header chrome">
+    <a href="#" id="home" class="brand" aria-label="靜光之城，回到小鎮全景"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c1 12 5 16 18 18-13 1-17 5-18 18C18 25 14 21 2 20 15 18 18 14 20 2Z"/><circle cx="20" cy="20" r="6"/></svg><span>靜光之城<small>A QUIET WORLD OF VERMEER</small></span></a>
+    <div class="header-right"><a class="catalog-link" href="../index.html">← 返回目錄</a><span class="edition">DELFT · A STUDY IN LIGHT</span><button id="about-open" class="text-button">關於這個世界 <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <main>
+    <section class="intro chrome" id="intro" aria-labelledby="intro-title">
+      <p class="eyebrow"><span></span> 讓日常，成為一幅畫</p>
+      <h1 id="intro-title">有些光，<br>只為日常停留。</h1>
+      <p class="intro-description">沿著運河，走進維梅爾的柔光。<br>在一扇窗、一條小街裡，與日常相遇。</p>
+      <div class="intro-foot">六個視角 <i></i> 一座由窗光與日常構成的世界</div>
+    </section>
+    <div class="entry-controls chrome"><button id="explore" class="explore-button" disabled>正在打開窗光… <span aria-hidden="true">↗</span></button></div>
+    <aside class="location chrome" id="location" aria-live="polite"><p class="eyebrow" id="place-meta">01 / 06 · 台夫特的色彩與光</p><h2 id="place-name">運河晨光</h2><p id="place-description">光落在水面，小鎮慢慢醒來。</p></aside>
+    <div class="status chrome"><span class="status-dot"></span><span id="status-text">正在喚醒小鎮</span></div>
+    <div id="loading" role="status"><span class="loading-mark">✦</span><p>窗邊的光正在甦醒</p><small>正在打開小鎮的窗</small></div>
+    <div id="error" role="alert" hidden><h2>這個世界暫時無法開啟</h2><p id="error-message">請使用支援 WebGL 2 的瀏覽器，並開啟硬體加速。</p><button onclick="location.reload()">重新開啟</button></div>
+  </main>
+  <aside class="tools chrome" aria-label="探索工具">
+    <button id="walk" aria-label="切換步行模式" aria-pressed="false" data-tip="步行 / 飛行 · F"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m7 12 3-4 4 1 3 4 3 1M11 9l-1 6-4 6m5-6 4 2 1 4"/></svg></button>
+    <button id="light-open" aria-label="調整光線" aria-expanded="false" aria-controls="light-panel" data-tip="光線與筆觸"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+    <button id="photo" aria-label="進入拍照模式" data-tip="留下這一刻 · P"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button id="fullscreen" aria-label="全螢幕" aria-pressed="false" data-tip="全螢幕"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+    <span class="tool-divider"></span>
+    <button id="help-open" aria-label="操作說明" data-tip="操作說明 · ?"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5a2.6 2.6 0 0 1 5 1c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button>
+  </aside>
+  <section id="light-panel" class="popover chrome" aria-label="光線與筆觸" hidden><div class="panel-heading"><h2>讓窗光，換一種溫度。</h2><button id="light-close" aria-label="關閉光線設定">×</button></div><label for="light">窗光明暗 <output id="light-value">柔光</output></label><input type="range" min="0" max="100" value="55" id="light"><div class="range-captions"><span>薄暮</span><span>晴晝</span></div><p class="setting-label">畫面細緻度</p><div class="quality-options" role="group" aria-label="畫面細緻度"><button data-quality="1" aria-pressed="false">輕盈</button><button data-quality="1.5" aria-pressed="true">均衡</button><button data-quality="2" aria-pressed="false">細緻</button></div></section>
+  <footer class="footer chrome">
+    <div class="navigation-caption"><span>CHOOSE YOUR MOMENT</span><span class="mobile-hint">單指環顧 · 雙指縮放</span><span class="desktop-hint">拖曳環顧 · 滾輪拉近 · 1—6 切換視角</span></div>
+    <nav class="views" aria-label="畫作視角">
+      <button data-view="0" aria-current="true"><span class="view-number">01</span><span>運河晨光</span><i style="--pigment:#96b7c2"></i></button>
+      <button data-view="1" aria-current="false"><span class="view-number">02</span><span>台夫特小街</span><i style="--pigment:#b78b70"></i></button>
+      <button data-view="2" aria-current="false"><span class="view-number">03</span><span>窗邊廚房</span><i style="--pigment:#d1be92"></i></button>
+      <button data-view="3" aria-current="false"><span class="view-number">04</span><span>珍珠畫室</span><i style="--pigment:#3d729a"></i></button>
+      <button data-view="4" aria-current="false"><span class="view-number">05</span><span>音樂之間</span><i style="--pigment:#8b998b"></i></button>
+      <button data-view="5" aria-current="false"><span class="view-number">06</span><span>水岸遠眺</span><i style="--pigment:#b6cbd0"></i></button>
+    </nav>
+    <div class="footer-bottom"><span class="journey-note">每一束窗光，都有日常的溫度。</span><button id="tour" class="tour-button" aria-pressed="false"><span id="tour-icon">▷</span><span id="tour-label">自動漫遊</span></button><span class="signature">Inspired by Johannes Vermeer</span></div>
+  </footer>
+  <div id="photo-controls" hidden><button id="save-photo">↓ 儲存照片</button><button id="photo-close">返回探索 <kbd>P</kbd></button></div>
+  <div class="mobile-move chrome" id="mobile-move" aria-label="步行方向" hidden><button data-move="forward" aria-label="向前走">↑</button><button data-move="left" aria-label="向左走">←</button><button data-move="back" aria-label="向後走">↓</button><button data-move="right" aria-label="向右走">→</button></div>
+  <div id="toast" role="status"></div>
+  <dialog id="about-dialog"><button class="dialog-close" aria-label="關閉關於這個世界">×</button><p class="eyebrow">THE POETRY OF EVERYDAY LIGHT</p><h2>讓平凡的一刻，<br>也值得凝視。</h2><p>這是一座以揚・維梅爾的窗光、群青、暖黃與日常意象為靈感的小鎮。沿著運河，穿過紅磚小街，再走進有陶壺、珍珠與琴鍵的安靜房間。</p><p>場景為藝術想像，並非歷史台夫特的精確重建。畫室中的《戴珍珠耳環的少女》以 AI 詮釋維梅爾公版作品，並非館藏原作。</p><div class="about-credit">企劃 · VividHsu / PM<br>藝術參考 · <a href="https://www.mauritshuis.nl/en/our-collection/artworks/92-view-of-delft" target="_blank" rel="noopener noreferrer">Mauritshuis ↗</a><br><a href="../index.html">← 回到畫境目錄</a></div></dialog>
+  <dialog id="help-dialog"><button class="dialog-close" aria-label="關閉操作說明">×</button><p class="eyebrow">A LITTLE GUIDE</p><h2>跟著自己的步調。</h2><dl><div><dt>滑鼠拖曳 / 手指滑動</dt><dd>環顧四周</dd></div><div><dt>手機雙指</dt><dd>張開放大、捏合縮小</dd></div><div><dt>滑鼠滾輪</dt><dd>拉近或拉遠視野</dd></div><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向鍵</dt><dd>移動；← → 轉向</dd></div><div><dt><kbd>F</kbd></dt><dd>步行 / 飛行切換</dd></div><div><dt><kbd>E</kbd> / <kbd>Q</kbd></dt><dd>飛行時上升 / 下降</dd></div><div><dt><kbd>1</kbd> — <kbd>6</kbd></dt><dd>前往六個畫作視角</dd></div><div><dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>拍照 / 關閉面板</dd></div></dl><p>單指環顧，雙指張開放大、捏合縮小；飛行、步行及拍照皆可縮放。手機切換步行模式後，可使用左下方方向按鈕移動。點選下方畫作名稱，也能直接前往。</p></dialog>
+  <noscript><div class="noscript">請啟用 JavaScript，才能探索這座 3D 小鎮。</div></noscript>
+</body>
+</html>
